@@ -17,8 +17,12 @@
     "format": "oxfmt src/"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "echarts": "^6.1.0",
     "pinia": "^3.0.4",
+    "tailwindcss": "^4.3.0",
     "vue": "beta",
+    "vue-echarts": "^8.0.1",
     "vue-router": "^5.0.4"
   },
   "devDependencies": {
