@@ -1,5 +1,6 @@
 
-export type OperationalState = 'AWAKE' | 'ASLEEP';
+// types.ts
+export type OperationalState = 'AWAKE' | 'ASLEEP' | 'INFLIGHT_REST';
 
 export interface TimelineEpochInput {
   /** ISO String or Timestamp representing the specific 1-minute slice */
@@ -43,14 +44,20 @@ export interface PswmResult {
   severityClass: 'status-acceptable' | 'status-minor' | 'status-moderate' | 'status-significant';
 }
 
-export interface RosterEvent {
+export interface InFlightRest {
   id: string;
-  name: string; // e.g., "Flight KQ102" or "Rest Break"
   startTime: Date;
   endTime: Date;
+}
+
+// Ensure RosterEvent is strictly typed
+export interface RosterEvent {
+  id: string;
+  name: string;
   type: 'DUTY' | 'REST';
-  /** For augmented flights, tells the SAFTE engine what sleep multiplier to apply */
-  restFacilityClass?: 1 | 2 | 3;
+  startTime: Date;
+  endTime: Date;
+  inFlightRests: InFlightRest[]; 
 }
 
 export interface FrmsState {

@@ -20,6 +20,7 @@
     "@tailwindcss/vite": "^4.3.0",
     "echarts": "^6.1.0",
     "pinia": "^3.0.4",
+    "pinia-plugin-persistedstate": "^4.7.1",
     "tailwindcss": "^4.3.0",
     "vue": "beta",
     "vue-echarts": "^8.0.1",
