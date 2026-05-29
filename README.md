@@ -1,73 +1,33 @@
-# vfrms
+![Banner Imange](frontbanner.png)
 
-This template should help get you started developing with Vue 3 in Vite.
+# VFRMS
 
-## Recommended IDE Setup
+A Fatigue Risk management system which allows for accurate effectiveness monitoring throughout the duty, together with various advisories, using the PSWM ans SAFTE models.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Features
+- The ability to define rest periods
+- Duty with in-flight rest capability
+- Minute-by-minute chart with SAFTE task effectiveness score
+- Predictive sleep-wake-model risk categories
 
-## Recommended Browser Setup
+## Inner Workings
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+### SAFTE
+The SAFTE model models a sleep reservoir with 2880 units (enough for 4 days of continous wakefulness) as a baseline amount. Every minute awake sleep units are depleted.
 
-## Type Support for `.vue` Imports in TS
+Based on the circadian rhythm, sleep propensity and sleep intensity values are updated.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+Sleep intensity is also updated by the level of sleep units in the sleep reservoir.
 
-## Customize configuration
+When asleep, the sleep units are increased based on the sleep intensity and propensity.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+### PSWM
+The model is the one suggested at [GM5 CS FTL.1.205 - EASA Rules for Air Operations](https://www.easa.europa.eu/en/easy-access-rules/4e4220/ERULES-1963177438-22313)
 
-## Project Setup
+## Contributing
+This project is open to all contributions to improve the project.
 
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
-
-```sh
-# Install browsers for the first run
-npx playwright install
-
-# When testing on CI, must build the project first
-npm run build
-
-# Runs the end-to-end tests
-npm run test:e2e
-# Runs the tests only on Chromium
-npm run test:e2e -- --project=chromium
-# Runs the tests of a specific file
-npm run test:e2e -- tests/example.spec.ts
-# Runs the tests in debug mode
-npm run test:e2e -- --debug
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+## Built With
+- [Vite](https://vite.dev)
+- [Vue](https://vuejs.org)
+- [TailwindCSS](https://tailwindcss.com)
