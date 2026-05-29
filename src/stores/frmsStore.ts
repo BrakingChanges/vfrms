@@ -133,23 +133,27 @@ export const useFrmsStore = defineStore("frms", {
 
       for (let timeMs = globalStart; timeMs <= globalEnd; timeMs += ONE_MINUTE) {
         const currentMinuteDate = new Date(timeMs);
-        const matchingEvent = sortedEvents.find(
-          (event) => timeMs >= event.startTime.getTime() && timeMs < event.endTime.getTime(),
+
+        // Find all events that cover this minute
+        const activeEvents = sortedEvents.filter(
+          (e) => timeMs >= e.startTime.getTime() && timeMs < e.endTime.getTime(),
         );
 
         let operationalState: OperationalState = "AWAKE";
 
-        if (matchingEvent) {
-          if (matchingEvent.type === "REST") {
-            operationalState = "ASLEEP";
-          } else if (matchingEvent.type === "DUTY" && matchingEvent.inFlightRests) {
-            const isCurrentlyResting = matchingEvent.inFlightRests.some(
+        // Priority logic: If ANY active event says we are ASLEEP, we are ASLEEP.
+        const isAsleep = activeEvents.some((event) => {
+          if (event.type === "REST") return true;
+          if (event.type === "DUTY" && event.inFlightRests) {
+            return event.inFlightRests.some(
               (rest) => timeMs >= rest.startTime.getTime() && timeMs < rest.endTime.getTime(),
             );
-            if (isCurrentlyResting) {
-              operationalState = "ASLEEP";
-            }
           }
+          return false;
+        });
+
+        if (isAsleep) {
+          operationalState = "ASLEEP";
         }
 
         epochs.push({

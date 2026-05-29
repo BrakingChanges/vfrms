@@ -15,7 +15,7 @@ export class SafteEngine {
   private readonly FRAG_PAUSE: number = 5;      // Fragmentation delay
 
   private reservoir: number = 2880;
-  private currentPhase: number = 17.0; 
+  private currentPhase: number = 17.0;
   private consecutiveSleepMinutes: number = 0;
   private minutesSinceAwakening: number = 0;
   private isCurrentlyAwake: boolean = true;
@@ -30,7 +30,7 @@ export class SafteEngine {
     return timelineEvents.map((epoch): SimulationResult => {
       const time = new Date(epoch.timestamp);
       const decimalHour = time.getHours() + time.getMinutes() / 60;
-      
+
       // Map states: INFLIGHT_REST is biologically identical to ASLEEP
       const state: OperationalState = epoch.state.toUpperCase() as OperationalState;
       const isAwake = state === 'AWAKE';
@@ -94,7 +94,7 @@ export class SafteEngine {
     return 0;
   }
 
-  private handleStateTransition(isAwake: boolean, eventTimeDecimal: number): void {
+  private handleStateTransition(isAwake: boolean, _eventTimeDecimal: number): void {
     this.isCurrentlyAwake = isAwake;
     if (isAwake) {
       this.minutesSinceAwakening = 0;
