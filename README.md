@@ -29,7 +29,7 @@ Sleep intensity is also updated by the level of sleep units in the sleep reservo
 
 When asleep, the sleep units are increased based on the sleep intensity and propensity. This is all fed into a calculations that calculates the estimated task effectiveness (cognitive) while performing any given task.
 
-The default (for now hardcoded) critical level is 70% which has been shown to exhibit a level of impairement comparable to an BAC (blood alchohol level) of 0.08%, which is above the legal driving limit in many jurisdictions.
+The default (for now hardcoded) critical level is 70% which has been shown to exhibit a level of impairement comparable to an BAC (blood alchol level) of 0.08%, which is above the legal driving limit in many jurisdictions.
 
 ### PSWM
 The model is the one suggested at [GM5 CS FTL.1.205 - EASA Rules for Air Operations](https://www.easa.europa.eu/en/easy-access-rules/4e4220/ERULES-1963177438-22313)
@@ -48,7 +48,7 @@ Current expected roadmap:
 
 
 ## Contributing
-This project is open to all contributions to improve the project. Before adding any PRs, create relevant isssues to demonstrate the need of a particular feature.
+This project is open to all contributions to improve the project. Before adding any PRs, create relevant issues to demonstrate the need of a particular feature.
 
 Branching conventions are:
 `fix/{fix}`
