@@ -9,10 +9,11 @@ import {
   GridComponent,
   TooltipComponent,
   VisualMapComponent,
-  MarkLineComponent
+  MarkLineComponent,
+  DataZoomComponent
 } from 'echarts/components';
 
-use([CanvasRenderer, LineChart, GridComponent, TooltipComponent, VisualMapComponent, MarkLineComponent]);
+use([CanvasRenderer, LineChart, GridComponent, TooltipComponent, VisualMapComponent, MarkLineComponent, DataZoomComponent]);
 
 const store = useFrmsStore();
 
@@ -36,6 +37,21 @@ const chartOptions = computed(() => {
   const scores = data.map(d => d.effectiveness);
 
   return {
+    dataZoom: [
+      {
+        type: 'slider', // Or 'inside' for mousewheel zoom
+        xAxisIndex: 0,
+        bottom: '0%',
+        start: 0,
+        end: 100
+      },
+      {
+        type: 'inside', // Allows mousewheel/touch zooming
+        xAxisIndex: 0,
+        zoomOnMouseWheel: true,
+        moveOnMouseMove: true
+      }
+    ],
     tooltip: {
       trigger: 'axis',
       // Typed explicitly as an array of our structural param interface

@@ -27,6 +27,18 @@ type SerializedEvent = Omit<RosterEvent, "startTime" | "endTime" | "inFlightRest
 // PURE UTILITIES & HYDRATION LOGIC
 // ============================================================================
 
+// 1. Define a cache outside the store
+const cache = {
+  lastEventsHash: '',
+  timeline: [] as TimelineEpochInput[],
+  safteResults: [] as SimulationResult[]
+};
+
+// 2. Helper to create a simple hash of events
+const hashEvents = (events: RosterEvent[]) => {
+  return events.map(e => `${e.id}-${e.startTime.getTime()}-${e.endTime.getTime()}`).join('|');
+};
+
 const hydrateEvent = (e: unknown): RosterEvent => {
   const event = e as SerializedEvent;
   const { startTime, endTime, inFlightRests, ...restOfEvent } = event;
@@ -116,6 +128,11 @@ export const useFrmsStore = defineStore("frms", {
 
   getters: {
     processedTimelineEpochs(state): TimelineEpochInput[] {
+      const currentHash = hashEvents(state.events);
+      if (currentHash === cache.lastEventsHash && cache.timeline.length > 0) {
+        return cache.timeline;
+      }
+
       if (!state.events || state.events.length === 0) return [];
 
       const sortedEvents = [...state.events].sort(
@@ -162,15 +179,23 @@ export const useFrmsStore = defineStore("frms", {
         });
       }
 
+      cache.lastEventsHash = currentHash;
+      cache.timeline = epochs;
       return epochs;
     },
 
     safteSimulationResults(): SimulationResult[] {
+      const currentHash = hashEvents(this.events);
+      if (currentHash === cache.lastEventsHash && cache.safteResults.length > 0) {
+        return cache.safteResults;
+      }
       const epochs = this.processedTimelineEpochs;
       if (epochs.length === 0) return [];
 
       const engine = new SafteEngine();
-      return engine.runSimulation(epochs);
+      const results = engine.runSimulation(epochs);
+      cache.safteResults = results;
+      return results;
     },
 
     pswmComplianceAudit(state): PswmResult | null {
